@@ -32,6 +32,8 @@ public class DeliveryService {
             partner.setStatus(status);
             if (status == DeliveryPartnerStatus.IDLE) {
                 // partner finished delivery, remove order
+                activeOrders.remove(partner.getCurrentOrder().getOrderId());
+                partner.setCurrentOrder(null);
 
             }
         }
